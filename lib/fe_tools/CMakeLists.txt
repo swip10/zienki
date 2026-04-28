@@ -1,0 +1,17 @@
+add_library(fe_tools 
+    bc_Dirichlet.cpp 
+    bc_Value.cpp 
+    bc_Neumann.cpp 
+    bc_Robin.cpp 
+    boundary_condition.cpp 
+    integration_rules.cpp 
+    quadrature_rules.cpp 
+    shape_functions.cpp 
+    element.cpp 
+    node.cpp 
+    gauss_point.cpp 
+    integration.cpp 
+    ref_element.cpp 
+    ref_gauss_point.cpp 
+    dof.cpp
+)

@@ -1,0 +1,69 @@
+*** Heat Conduction with Source Term
+*** Steady-state thermal analysis with boundary heat source
+*** Domain: [0,1] x [0,1] (unit square)
+***
+*** Physics: Poisson Equation (Linear Heat Conduction)
+***   -∇·(k∇T) + q = 0
+***
+*** Material: k = 1.0 W/(m·K) (thermal conductivity)
+*** Heat source on "top" boundary: q = 10 W/m² 
+*** Boundary conditions:
+***   - Bottom (y=0): Fixed temperature T = 0°C
+***   - Left (x=0): Fixed temperature T = 0°C
+***   - Right (x=1): Adiabatic (dT/dn = 0)
+***   - Top (y=1): Heat flux source q = 10 W/m²
+
+*** Mesh Configuration
+***mesh /home/loic/Documents/FE_softs/zienki/tests/data/mesh_tri3.msh
+
+*** Physics Module: Thermal Analysis
+**phyElem thermal
+
+*** Boundary Conditions
+*** Note: Material properties (k_thermal=1.0 W/(m·K)) can be set programmatically
+***       or through mesh metadata. Currently using default thermal properties
+***bc
+
+ // Bottom plate (y=0): Fixed temperature T=0°C
+ // (Dirichlet condition - also used as reference point)
+ **dirichlet bottom TP 0.0
+
+ // Left edge (x=0): Fixed temperature T=0°C
+ **dirichlet left TP 0.0
+
+ // Right edge (x=1): Insulated / Adiabatic condition
+ // (Neumann homogeneous: dT/dn = 0)
+ **neumann right TP 0.0
+
+ // Top edge (y=1): Heat source / Boundary flux
+ // Heat flux q = 10 W/m² into domain
+ // Neumann condition: -k(dT/dn) = 10
+ // (dT/dn = -10/1.0 = -10, or flux = 10 inward)
+ **neumann top TP 10.0
+
+*** Solver Configuration
+*** Use direct sparse solver (MUMPS)
+***solver mumps
+
+*** Output Configuration
+*** VTK format for visualization
+***output
+ **vtu /home/loic/Documents/FE_softs/zienki/tests/result_thermal.vtu
+
+*** Expected Solution:
+***   - Temperature increases from bottom-left (T=0) to top-right
+***   - Maximum temperature at top-right corner (x=1, y=1)
+***   - T_max ≈ 10.0°C (at corner where heat flux concentrated)
+***   - Linear temperature gradient away from source
+***   - Right edge (adiabatic): dT/dn = 0, so T constant along that edge
+***   - Smooth temperature field otherwise (2nd order elliptic PDE)
+
+*** Visualization:
+***   paraview result_thermal.vtu
+***   - Colorize by temperature (T)
+***   - Show temperature gradient vectors
+***   - Isosurface plot: visualize temperature contours
+
+*** Analytical Check:
+***   For rectangular domain with Dirichlet on 2 sides and Neumann on others,
+***   solution grows parabolically from T=0 at origin towards top edge.

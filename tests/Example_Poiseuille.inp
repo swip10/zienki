@@ -1,0 +1,53 @@
+// Poiseuille Flow Between Two Plates
+// Laminar steady-state flow under pressure gradient
+// Domain: [0,1] x [0,1] (unit square)
+// 
+// Physics: 2D Stokes Flow (linearized Navier-Stokes)
+// - Low Reynolds number regime
+// - Steady-state incompressible flow
+// - No-slip boundary conditions on top/bottom
+// - Pressure-driven flow from left to right
+
+// Mesh Configuration
+***mesh /home/loic/Documents/FE_softs/zienki/tests/data/mesh.msh
+
+**phyElem stokes_p2p1
+
+// Boundary Conditions
+// Note: Material properties (viscosity) can be set programmatically
+//       or through mesh metadata. Currently using default (μ=1.0 Pa·s)
+***bc
+
+ // Bottom plate: no-slip condition (u=0, v=0)
+ **dirichlet bottom VX,VY 0.0
+ **dirichlet left VY 0.0
+
+ // Top plate: no-slip condition (u=0, v=0)
+ **dirichlet top VX,VY 0.0
+
+ // Left boundary: inlet / pressure boundary
+ // Dirichlet condition: pressure p_in = 1.0 Pa
+ **dirichlet left P 1.0
+ // Right boundary: outlet
+ // Dirichlet condition: pressure p_out = 0.0 Pa
+ **dirichlet right P 0.0
+
+// Solver Configuration
+***solver mumps
+
+// Output Configuration
+// VTK format for visualization (velocity field, pressure)
+***output
+ **vtu /home/loic/Documents/FE_softs/zienki/tests/result_poiseuille.vtu
+
+// Expected Solution:
+//   - Velocity varies linearly from 0 at y=0 to 0 at y=1
+//   - Maximum velocity at y=0.5 (center of channel)
+//   - Parabolic velocity profile (u_max ~ 0.125 m/s for p=1.0 Pa)
+//   - Pressure drops linearly from left (x=0) to right (x=1)
+//   - Zero pressure gradient in y-direction
+
+// Visualization:
+//   paraview result_poiseuille.vtu
+//   - Colorize by velocity magnitude
+//   - Show streamlines from left inlet

@@ -1,0 +1,4 @@
+Compilation avec cmake. 
+
+Code éléments finis non optimisé, non parallèle, juste pour bien comprendre le fonctionnement. 
+

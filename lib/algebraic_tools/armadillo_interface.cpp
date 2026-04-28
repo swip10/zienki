@@ -1,0 +1,5 @@
+#include "armadillo_interface.h"
+
+Declare_Object(GLOBAL_MATRIX,ARMADILLO_INTERFACE,armadillo);
+
+ARMADILLO_INTERFACE::ARMADILLO_INTERFACE() : SPARSE_DIRECT_MATRIX() {;}
